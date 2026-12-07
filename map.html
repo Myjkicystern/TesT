@@ -81,8 +81,39 @@ html, body {
 #coordSearch {
   top: 45px !important;
 }
-#layerBtn, #adminBtn, #locateBtn { position: fixed; border:none; cursor:pointer; z-index:4000; font-size:18px; box-shadow:0 2px 6px rgba(0,0,0,0.3); }
-#layerBtn { bottom:15px; left:15px; padding:10px 15px; border-radius:8px; background:#007bff; color:#fff; }
+#layerBtn, #adminBtn, #locateBtn {
+    position: absolute;
+    border: none;
+    cursor: pointer;
+    z-index: 4000;
+    font-size: 18px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+#layerBtn {
+    bottom: 15px;
+    left: 15px;
+    padding: 10px 15px;
+    border-radius: 8px;
+    background: #007bff;
+    color: #fff;
+}
+
+#locate-spinner {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border: 3px solid rgba(255,255,255,0.5);
+    border-top-color: #fff;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(0deg);
+    pointer-events: none;
+    z-index: 1;
+    transition: transform 0.3s;
+}
+
 
 /* 🚛 Кнопка Truck Point UA */
 #truckPointBtn {
@@ -184,20 +215,6 @@ html, body {
 }
 
 
-#locate-spinner {
-  position: absolute;
-  width: 22px;
-  height: 22px;
-  border: 3px solid rgba(255,255,255,0.5);
-  border-top-color: #fff;
-  border-radius: 50%;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%) rotate(0deg);
-  pointer-events: none;
-  z-index: 1;
-  transition: transform 0.3s;
-}
 
 /* активна анімація */
 #locateBtn.active #locate-spinner {
@@ -300,6 +317,49 @@ html, body {
     display: block;
     pointer-events: none;
     z-index: 99998;
+}
+
+#adminBtn {
+    position: fixed !important;
+    bottom: 20px;
+    right: 15px;
+    width: 45px;
+    height: 45px;
+    z-index: 99999 !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 12px;
+    background: #fff;
+    font-size: 23px;
+    cursor: pointer;
+}
+#locateBtn {
+    position: fixed !important;
+    bottom: 100px;
+    right: 15px;
+    width: 45px;
+    height: 45px;
+    z-index: 99999 !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background: #2196F3;
+    cursor: pointer;
+}
+
+/* Кругла крапка по центру */
+#locateBtn::before {
+    content: "";
+    width: 13px;
+    height: 13px;
+    background: #fff;
+    border: 3px solid #BBDEFB;
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(255,255,255,0.25);
 }
 
 </style>
