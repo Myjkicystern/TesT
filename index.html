@@ -164,13 +164,13 @@ h1 {
 }
 
 h2{font-size:16px;margin:5px 0;color:#fff;}
-p{font-size:14px;margin:5px 0;color:hsl(90, 7%, 67%);}
+p{font-size:14px;margin:5px 0;color:hsl(240, 1%, 14%);}
 textarea,input{width:80%;max-width:250px;padding:6px;font-size:14px;border-radius:4px;border:1px solid #ccc;margin-bottom:5px;}
 .btn{margin:3px;padding:6px 12px;font-size:14px;border-radius:6px;border:none;cursor:pointer;overflow:hidden;position:relative;}
 .btn-main{display:block;width:80%;max-width:250px;margin:5px auto;padding:10px 0;background:#0088cc;color:#fff;border-radius:6px;font-size:15px;cursor:pointer;border:none;font-weight:bold;transition:all 0.3s ease;overflow:hidden;position:relative;}
 .btn-main:hover{background:#005f8d;}
-.like{background:#1c7430;color:#fff;font-size:16px;padding:10px 14px;}
-.like:hover{background:#155d27;}
+.like{background:#4da5ec;color:#fff;font-size:16px;padding:10px 14px;}
+.like:hover{background:#2512cf;}
 .dislike{background:#b02a37;color:#fff;font-size:16px;padding:10px 14px;}
 .dislike:hover{background:#7a1c26;}
 #commentsList{margin-top:5px;text-align:left;max-width:500px;margin-left:auto;margin-right:auto;}
@@ -178,23 +178,23 @@ textarea,input{width:80%;max-width:250px;padding:6px;font-size:14px;border-radiu
 .comment button{margin-left:3px;padding:2px 4px;font-size:10px;cursor:pointer;}
 .comment .comment-like{font-size:12px;margin-left:5px;background:#007bff;color:#fff;border:none;padding:2px 6px;border-radius:4px;cursor:pointer;}
 .comment .comment-like.active-like{background:#0056b3;}
-.comment .comment-time{font-size:11px;color:#555;margin-top:3px;}
+.comment .comment-time{font-size:11px;color:#dfd7d7;margin-top:3px;}
 .version{position:fixed;bottom:5px;left:50%;transform:translateX(-50%);font-size:10px;color:#888;background:rgba(255,255,255,0.7);padding:2px 4px;border-radius:3px;}
 .modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.4);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.3s ease;}
 .modal.show{opacity:1;pointer-events:auto;}
-.modal-content{background:#fff;padding:20px 30px;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,0.3);text-align:center;max-width:300px;animation:pop 0.3s ease;}
+.modal-content{background:#fff;padding:20px 30px;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,0.3);text-align:center;max-width:200px;animation:pop 0.3s ease;}
 @keyframes pop{from{transform:scale(0.8);opacity:0;}to{transform:scale(1);opacity:1;}}
-.modal-content h3{margin:0 0 10px;color:#28a745;}
-.modal-content button{background:#28a745;color:#fff;padding:6px 12px;border:none;border-radius:6px;cursor:pointer;}
-.modal-content button:hover{background:#1e7e34;}
-.active-like{background:#1e7e34 !important;}
+.modal-content h3{margin:0 0 10px;color:#4050e4;}
+.modal-content button{background:#2236ec;color:#fff;padding:6px 12px;border:none;border-radius:6px;cursor:pointer;}
+.modal-content button:hover{background:#788fda;}
+.active-like{background:#0f2a9e !important;}
 .active-dislike{background:#a71d2a !important;}
 .purple-btn{background:linear-gradient(135deg,#6f42c1,#007bff);color:#fff !important;font-weight:bold;border:none;border-radius:10px;padding:8px 14px;font-size:20px;display:inline-block;box-shadow:0 3px 8px rgba(0,0,0,0.2);transition:all 0.3s ease;}
 .purple-btn:hover{background:linear-gradient(135deg,#5a32a3,#0056b3);transform:translateY(-2px) scale(1.05);box-shadow:0 5px 12px rgba(0,0,0,0.25);}
 .purple-btn:active{transform:scale(0.96);box-shadow:0 2px 5px rgba(0,0,0,0.2);}
 .admin-key{background:#ffc107;color:#fff;font-size:18px;padding:10px 14px;border-radius:50%;border:none;cursor:pointer;transition:transform 0.2s ease;}
 .admin-key:hover{transform:scale(1.2);background:#e0a800;}
-.info-icon {position: absolute; right: 6px; top: 50%; transform: translateY(-70%); cursor: pointer; width: 25px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.5s ease; box-shadow: 0 2px 6px rgba(0,0,0,0.25);}
+.info-icon {position: absolute; right: 6px; top: 50%; transform: translateY(-70%); cursor: pointer; width: 45px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.5s ease; box-shadow: 0 2px 6px rgba(0,0,0,0.25);}
 .info-icon:hover {transform: translateY(-60%) scale(1.20); box-shadow: 0 3px 10px rgba(0,0,0,0.3);}
 .user-block-btn{font-size:11px;padding:2px 6px;margin-left:5px;border:none;border-radius:4px;cursor:pointer;}
 .blocked-user{opacity:0.6;}
@@ -317,6 +317,55 @@ textarea,input{width:80%;max-width:250px;padding:6px;font-size:14px;border-radiu
     }
 }
 
+
+#userNameInput,
+#userEmailInput {
+    width: 100%;
+    max-width: 250px;
+    box-sizing: border-box;
+    padding: 6px;
+    font-size: 14px;
+    height: 34px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    margin-bottom: 5px;
+}
+
+
+
+
+#emailDropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    max-width: 250px;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    z-index: 999999;
+    max-height: 180px;
+    overflow-y: auto;
+    text-align: left;
+    box-sizing: border-box;
+}
+
+.email-option {
+    padding: 10px;
+    font-size: 14px;
+    color: #333;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+}
+
+.email-option:hover {
+    background: #e3f2fd;
+    color: #007bff;
+}
+
+
 </style>
 </head>
 <body>
@@ -352,13 +401,20 @@ textarea,input{width:80%;max-width:250px;padding:6px;font-size:14px;border-radiu
 <!-- Вхід -->
 <div id="loginSection">
   <div style="position:relative; display:inline-block; width:80%; max-width:250px; margin-bottom:5px;">
-    <input type="text" id="userNameInput" placeholder="Введіть ім'я" style="width:100%; padding-right:25px;">
+    <input type="text" id="userNameInput" placeholder="Введіть ім'я" style="width:100%; box-sizing:border-box; padding-right:30px;">
+    <input
+    type="email"
+    id="userEmailInput"
+    placeholder="Введіть Email"
+    autocomplete="email"
+    required
+>
     <span class="info-icon" id="infoIcon" onclick="showUserInfo()" title="Інформація">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="16" height="16">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="26" height="26">
         <circle cx="12" cy="12" r="10" fill="url(#grad)" />
         <path d="M11 10h2v7h-2zm0-4h2v2h-2z" fill="#fff"/>
         <defs>
-          <linearGradient id="grad" x1="0" y1="0" x2="24" y2="24">
+          <linearGradient id="grad" x1="0" y1="0" x2="34" y2="34">
             <stop offset="0%" stop-color="#007bff"/>
             <stop offset="100%" stop-color="#6f42c1"/>
           </linearGradient>
@@ -396,7 +452,7 @@ textarea,input{width:80%;max-width:250px;padding:6px;font-size:14px;border-radiu
 <!-- Модалка -->
 <div id="successModal" class="modal">
   <div class="modal-content">
-    <h3>✅ Успішно:)</h3>
+    <h3>✅ Увага!</h3>
     <p id="modalText"></p>
     <button onclick="closeModal()">Закрити</button>
   </div>
@@ -460,14 +516,20 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const db=firebase.database();
 
-let currentUserUID=null,currentUserName=null,isAdmin=false,modalTimeout,blocked=false;
+let currentUserUID=null;
+let currentUserName=null;
+let currentUserEmail=null;
+let isAdmin=false;
+let modalTimeout,blocked=false;
 
 // ================= Window Onload =================
 window.onload=function(){
   const savedUID=localStorage.getItem('userUID');
   const savedName=localStorage.getItem('userName');
+  const savedEmail=localStorage.getItem('userEmail');
   const savedAdmin=localStorage.getItem('isAdmin')==='true';
   if(savedUID && savedName){
+    currentUserEmail=savedEmail || "";
     currentUserUID=savedUID;
     currentUserName=savedName;
     isAdmin=savedAdmin;
@@ -476,6 +538,7 @@ window.onload=function(){
     checkBlockedStatus();
     if(isAdmin) loadUsers();
   }
+
 }
 
 // ================= Modal =================
@@ -484,34 +547,163 @@ function showModal(msg){
   const m=document.getElementById("successModal");
   m.classList.add("show");
   clearTimeout(modalTimeout);
-  modalTimeout=setTimeout(()=>closeModal(),6000);
+  modalTimeout=setTimeout(()=>closeModal(),20000);
 }
 function closeModal(){
   document.getElementById("successModal").classList.remove("show");
 }
 function showUserInfo(){
-  showModal("Введіть своє ім'я та натисніть Увійти. Потім ви зможете залишати коментарі та оцінювати мийки.");
+  showModal("Введіть своє ім’я та електронну пошту, а потім натисніть кнопку «Увійти».Після цього ви зможете переглядати карту, залишати коментарі та оцінювати мийки.Якщо виникнуть проблеми з авторизацією, звертайтеся в Telegram: +380934287229.");
 }
 
 // ================= Авторизація =================
-function signInAnon(){
-  let name=document.getElementById('userNameInput').value.trim();
-  if(!name) return showModal("Введіть ім'я!");
-  firebase.auth().signInAnonymously().then(res=>{
-    currentUserUID=res.user.uid;
-    currentUserName=name;
-    isAdmin=false;
-    localStorage.setItem('userUID',currentUserUID);
-    localStorage.setItem('userName',name);
-    localStorage.setItem('isAdmin',false);
-    saveUserInDB();
-    showLiveUser(name);
-    enableUI();
-    checkUserVote();
-    checkBlockedStatus();
-    showModal("Ви увійшли як "+name);
-    document.getElementById('infoIcon').style.display='none';
-  });
+
+
+function signInAnon() {
+
+    let name = document.getElementById('userNameInput').value.trim();
+    let email = document.getElementById('userEmailInput').value.trim().toLowerCase();
+
+    if (!name) return showModal("Введіть ім'я!");
+
+    if (!email) return showModal("Введіть Email!");
+
+    firebase.auth().signInAnonymously()
+
+    .then(res => {
+
+        currentUserUID = res.user.uid;
+        currentUserName = name;
+        currentUserEmail = email;
+        saveEmail(email);
+        isAdmin = false;
+
+        localStorage.setItem('userUID', currentUserUID);
+        localStorage.setItem('userName', name);
+        localStorage.setItem('userEmail', email);
+        localStorage.setItem('isAdmin', 'false');
+
+        return saveUserInDB();
+
+    })
+
+    .then(() => {
+
+        hideSpinner();
+        showLiveUser(name);
+        enableUI();
+        checkUserVote();
+        checkBlockedStatus();
+
+        showModal("Вітаємо! Ви успішно зареєструвалися!");
+
+        document.getElementById('infoIcon').style.display = 'none';
+
+    })
+
+    .catch(error => {
+
+        hideSpinner();
+        showModal(error.message || "Помилка реєстрації!");
+
+    });
+}
+
+
+// ============== Список збережених Email ==============
+
+const emailInput = document.getElementById('userEmailInput');
+const emailDropdown = document.createElement('div');
+
+emailDropdown.id = 'emailDropdown';
+
+// Контейнер для поля Email
+emailInput.parentElement.appendChild(emailDropdown);
+
+// Отримати збережені Email
+function getSavedEmails() {
+    try {
+        return JSON.parse(localStorage.getItem('savedEmails') || '[]');
+    } catch (e) {
+        return [];
+    }
+}
+
+// Зберегти Email
+function saveEmail(email) {
+    email = email.trim().toLowerCase();
+    if (!email) return;
+
+    let emails = getSavedEmails();
+
+    if (!emails.includes(email)) {
+        emails.push(email);
+        localStorage.setItem('savedEmails', JSON.stringify(emails));
+    }
+}
+
+// Показати список
+function showEmailList() {
+    const emails = getSavedEmails();
+    const search = emailInput.value.trim().toLowerCase();
+
+    emailDropdown.innerHTML = '';
+
+    const filtered = emails.filter(email =>
+        email.toLowerCase().includes(search)
+    );
+
+    if (filtered.length === 0) {
+        emailDropdown.style.display = 'none';
+        return;
+    }
+
+    filtered.forEach(email => {
+        const item = document.createElement('div');
+
+        item.className = 'email-option';
+        item.textContent = '✉️ ' + email;
+
+        item.addEventListener('mousedown', function(e) {
+            e.preventDefault();
+            emailInput.value = email;
+            emailDropdown.style.display = 'none';
+        });
+
+        emailDropdown.appendChild(item);
+    });
+
+    emailDropdown.style.display = 'block';
+}
+
+// Відкрити при натисканні
+emailInput.addEventListener('focus', showEmailList);
+emailInput.addEventListener('click', showEmailList);
+
+// Фільтрація під час введення
+emailInput.addEventListener('input', showEmailList);
+
+// Закрити при виході з поля
+emailInput.addEventListener('blur', function() {
+    setTimeout(() => {
+        emailDropdown.style.display = 'none';
+    }, 200);
+});
+
+
+function saveUserInDB(){
+
+    if(!currentUserUID) return Promise.resolve();
+
+    return db.ref('users/' + currentUserUID).update({
+
+        name: currentUserName,
+        email: currentUserEmail || "",
+        isAdmin: isAdmin,
+        isBlocked: false,
+        joinedAt: Date.now()
+
+    });
 }
 
 function promptAdmin(){
@@ -535,6 +727,7 @@ function promptAdmin(){
     } else showModal("❌ Невірний ключ!");
   }
 }
+
 
 function logout(){
   firebase.auth().signOut().then(()=>{
@@ -688,12 +881,19 @@ function deleteComment(id){
   db.ref('comments/'+id).remove();
 }
 function saveUserInDB(){
-  db.ref('users/'+currentUserUID).set({
-    name: currentUserName,
-    isAdmin: isAdmin,
-    isBlocked: false,
-    joinedAt: Date.now()
-  });
+
+    if(!currentUserUID) return Promise.resolve();
+
+    return db.ref('users/'+currentUserUID).update({
+
+        name: currentUserName,
+        email: currentUserEmail || "",
+        isAdmin: isAdmin,
+        isBlocked: false,
+        joinedAt: Date.now()
+
+    });
+
 }
 function startUsersStream() {
 
@@ -913,6 +1113,8 @@ function showLiveUser(name){
     resizeSnow();
     animateSnow();
 })();
+
+
 
 </script>
 
