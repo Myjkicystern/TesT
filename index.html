@@ -920,19 +920,54 @@ emailInput.addEventListener('blur', function() {
 });
 
 
-function saveUserInDB(){
 
-    if(!currentUserUID) return Promise.resolve();
+async function saveUserInDB() {
 
-    return db.ref('users/' + currentUserUID).update({
+    if (!currentUserUID) return;
 
-        name: currentUserName,
-        email: currentUserEmail || "",
-        isAdmin: isAdmin,
-        isBlocked: false,
-        joinedAt: Date.now()
+    const userRef = db.ref('users/' + currentUserUID);
 
-    });
+    try {
+        // Отримуємо всіх користувачів
+        const snapshot = await db.ref('users').once('value');
+        const users = snapshot.val() || {};
+
+        const normalizedName = (currentUserName || '').trim().toLowerCase();
+        const normalizedEmail = (currentUserEmail || '').trim().toLowerCase();
+
+        // Перевіряємо дублікати
+        for (const [uid, user] of Object.entries(users)) {
+
+            // Пропускаємо поточного користувача
+            if (uid === currentUserUID) continue;
+
+            const existingName = (user.name || '').trim().toLowerCase();
+            const existingEmail = (user.email || '').trim().toLowerCase();
+
+            if (normalizedName && existingName === normalizedName) {
+                showModal('❌ Користувач із таким ім’ям уже існує!');
+                return;
+            }
+
+            if (normalizedEmail && existingEmail === normalizedEmail) {
+                showModal('❌ Користувач із таким Email уже існує!');
+                return;
+            }
+        }
+
+        // Якщо дублікатів немає — зберігаємо
+        await userRef.update({
+            name: currentUserName,
+            email: currentUserEmail || '',
+            isAdmin: isAdmin,
+            isBlocked: false,
+            joinedAt: Date.now()
+        });
+
+    } catch (error) {
+        console.error('Помилка збереження користувача:', error);
+        showModal('Не вдалося зберегти користувача!');
+    }
 }
 
 function promptAdmin(){
