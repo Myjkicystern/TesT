@@ -265,6 +265,7 @@ textarea,input{width:80%;max-width:250px;padding:6px;font-size:14px;border-radiu
 .info-text{
   margin-top:-12px;
   margin-bottom:10px;
+  color: #fff !important;
 }
 
 
@@ -363,6 +364,169 @@ textarea,input{width:80%;max-width:250px;padding:6px;font-size:14px;border-radiu
 .email-option:hover {
     background: #e3f2fd;
     color: #007bff;
+}
+
+
+
+/* ===== СТИЛЬНЕ ВІКНО ВІДГУКІВ ===== */
+
+#commentsList {
+    width: 92%;
+    max-width: 520px;
+    max-height: 420px;
+    overflow-y: auto;
+    margin: 12px auto;
+    padding: 10px;
+    box-sizing: border-box;
+    text-align: left;
+    background: rgba(20, 25, 38, 0.88);
+    border: 1px solid rgba(0, 174, 255, 0.3);
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.35);
+    backdrop-filter: blur(12px);
+}
+
+/* Заголовок */
+h2:has(+ #commentsList) {
+    color: #fff;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px rgba(0,174,255,0.5);
+}
+
+/* Картка коментаря */
+.comment {
+    position: relative;
+    background: linear-gradient(
+        135deg,
+        rgba(48, 57, 76, 0.96),
+        rgba(25, 32, 48, 0.96)
+    );
+    color: #fff;
+    padding: 13px;
+    margin-bottom: 10px;
+    border-radius: 13px;
+    border: 1px solid rgba(100,170,255,0.2);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+    transition: transform .2s, border-color .2s;
+    overflow-wrap: anywhere;
+}
+
+.comment:hover {
+    transform: translateY(-2px);
+    border-color: rgba(0,174,255,0.65);
+}
+
+/* Ім'я автора */
+.comment b {
+    color: #42c5ff;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+/* Текст відгуку */
+.comment {
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+/* Дата */
+.comment .comment-time {
+    color: #aebbd0;
+    font-size: 10px;
+    margin-top: 7px;
+}
+
+/* Кнопка лайка */
+.comment .comment-like {
+    margin-top: 9px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: linear-gradient(135deg,#087bdb,#5144db);
+    color: white;
+    border: none;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.comment .comment-like:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 12px rgba(0,150,255,.5);
+}
+
+.comment .comment-like.active-like {
+    background: linear-gradient(135deg,#00aaff,#713bff);
+}
+
+/* Список тих, хто вподобав */
+.comment div[style*="font-size:11px"] {
+    color: #b7c9e0 !important;
+    margin-top: 7px;
+}
+
+/* Кнопки адміністратора */
+.comment .user-block-btn {
+    margin-top: 8px;
+    padding: 5px 9px;
+    border-radius: 7px;
+    background: #596579;
+    color: white;
+}
+
+/* Поле введення */
+#commentInput {
+    width: 92%;
+    max-width: 500px;
+    min-height: 65px;
+    box-sizing: border-box;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(0,174,255,.5);
+    background: rgba(25,32,48,.92);
+    color: white;
+    font-size: 14px;
+    outline: none;
+    resize: vertical;
+}
+
+#commentInput::placeholder {
+    color: #aab6c8;
+}
+
+#commentInput:focus {
+    border-color: #00baff;
+    box-shadow: 0 0 12px rgba(0,174,255,.25);
+}
+
+/* Кнопка відправлення */
+button[onclick="sendComment()"] {
+    border-radius: 10px;
+    background: linear-gradient(135deg,#007bff,#7040d8);
+    box-shadow: 0 4px 12px rgba(0,0,0,.25);
+}
+
+/* Скролбар */
+#commentsList::-webkit-scrollbar {
+    width: 5px;
+}
+
+#commentsList::-webkit-scrollbar-thumb {
+    background: linear-gradient(#00baff,#7040d8);
+    border-radius: 10px;
+}
+
+@media(max-width:600px) {
+    #commentsList {
+        max-height: 360px;
+        padding: 8px;
+    }
+
+    .comment {
+        padding: 11px;
+    }
 }
 
 
@@ -857,21 +1021,62 @@ db.ref('comments').on('value',snap=>{
   }
 });
 
-// ================= Лайк коментаря =================
-function likeComment(commentId){
-  if(!currentUserUID) return showModal("Ви не авторизовані!");
-  if(blocked) return showModal("Вас заблоковано!");
 
-  const commentRef = db.ref('comments/' + commentId);
-  commentRef.once('value').then(snap => {
-    const c = snap.val();
-    if(!c.likes) c.likes = {};
-    if(c.likes[currentUserUID]) return showModal("Ви вже лайкнули цей коментар!");
-    c.likes[currentUserUID] = { name: currentUserName, time: new Date().toLocaleString() };
-    c.likesCount = (c.likesCount || 0) + 1;
-    commentRef.update({ likes: c.likes, likesCount: c.likesCount });
-  });
+// ================= Лайк коментаря =================
+function likeComment(commentId) {
+
+    if (!currentUserUID)
+        return showModal("Ви не авторизовані!");
+
+    if (blocked)
+        return showModal("Вас заблоковано!");
+
+    const commentRef = db.ref('comments/' + commentId);
+
+    commentRef.transaction(comment => {
+
+        // Перевіряємо існування коментаря
+        if (!comment) return;
+
+        if (!comment.likes) {
+            comment.likes = {};
+        }
+
+        // Перевіряємо, чи користувач вже лайкнув
+        if (comment.likes[currentUserUID]) {
+            return;
+        }
+
+        // Додаємо лайк
+        comment.likes[currentUserUID] = {
+            name: currentUserName,
+            time: new Date().toLocaleString()
+        };
+
+        // Оновлюємо лічильник
+        comment.likesCount =
+            (comment.likesCount || 0) + 1;
+
+        return comment;
+
+    }, (error, committed, snapshot) => {
+
+        if (error) {
+            console.error("Помилка лайка:", error);
+            showModal("Не вдалося поставити лайк. Перевірте підключення!");
+            return;
+        }
+
+        if (!committed) {
+            showModal("Ви вже лайкнули цей коментар!");
+            return;
+        }
+
+        showModal("👍 Дякуємо за вподобання!");
+
+    });
 }
+
 
 // ================= Адмін =================
 function blockComment(id,state){
