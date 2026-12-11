@@ -362,6 +362,16 @@ html, body {
     box-shadow: 0 0 0 4px rgba(255,255,255,0.25);
 }
 
+
+/* Червона мітка нового відгуку */
+.unread-review-dot {
+    width: 14px;
+    height: 14px;
+    background: #ff1744;
+    border: 2px solid white;
+    border-radius: 50%;
+    box-shadow: 0 0 7px rgba(255, 0, 0, 0.9);
+}
 </style>
 </head>
 <body>
@@ -2060,6 +2070,47 @@ let isAdmin=false;
 let pendingLatLng=null;
 const ADMIN_PASSWORD="12345";
 
+// Червоні мітки непрочитаних відгуків
+const unreadReviewMarkers = {};
+const unreadReviewState = {};
+
+const unreadReviewIcon = L.divIcon({
+    className: '',
+    html: '<div class="unread-review-dot"></div>',
+    iconSize: [18, 18],
+    iconAnchor: [-15, 15]
+});
+
+function updateUnreadReviewMarker(id) {
+
+    // Видаляємо попередню червону мітку
+    if (unreadReviewMarkers[id]) {
+        map.removeLayer(unreadReviewMarkers[id]);
+        delete unreadReviewMarkers[id];
+    }
+
+    // Показуємо тільки адміністратору
+    if (!isAdmin || !unreadReviewState[id] || !markers[id]) {
+        return;
+    }
+
+    const position = markers[id].getLatLng();
+
+    unreadReviewMarkers[id] = L.marker(position, {
+        icon: unreadReviewIcon,
+        interactive: false,
+        keyboard: false,
+        zIndexOffset: 10000
+    }).addTo(map);
+}
+
+// Оновлення всіх червоних міток
+function refreshUnreadReviewMarkers() {
+    Object.keys(markers).forEach(id => {
+        updateUnreadReviewMarker(id);
+    });
+}
+
 function addMarkerToMap(id, data) {
   const icon = data.icon ? L.icon({ iconUrl: data.icon, iconSize: [35,35], iconAnchor:[20,40] }) : undefined;
   
@@ -2141,10 +2192,25 @@ function addMarkerToMap(id, data) {
     .bindPopup(popupDiv, { closeButton: true, offset: [0, -40] });
   marker.options.data = data;
 markers[id] = marker;
-// 🔹 Лічильник відгуків
+
+
+
+
+
+// Лічильник і контроль нових відгуків
 db.ref(`markers/${id}/reviews`).on("value", snapshot => {
 
     const count = snapshot.exists() ? snapshot.numChildren() : 0;
+
+    let unread = false;
+
+    snapshot.forEach(child => {
+        const review = child.val();
+
+        if (review.adminRead !== true) {
+            unread = true;
+        }
+    });
 
     const span = document.getElementById(`reviewCount_${id}`);
 
@@ -2152,6 +2218,9 @@ db.ref(`markers/${id}/reviews`).on("value", snapshot => {
         span.textContent = count;
     }
 
+    unreadReviewState[id] = unread;
+
+    updateUnreadReviewMarker(id);
 });
 
   // Підсвічування
@@ -2166,14 +2235,22 @@ db.ref(`markers/${id}/reviews`).on("value", snapshot => {
     }
   });
 
-  if (isAdmin) marker.on('click', () => openEditWindow(id, data));
 }
 
-function refreshAdminClicks(){ 
-  for(const [id, marker] of Object.entries(markers)){ 
-    marker.off('click'); 
-    if(isAdmin) marker.on('click',()=>openEditWindow(id, marker.options.data)); 
-  } 
+function refreshAdminClicks() {
+
+    for (const [id, marker] of Object.entries(markers)) {
+
+        marker.off('contextmenu');
+
+        if (isAdmin) {
+            marker.on('contextmenu', () => {
+                openEditWindow(id, marker.options.data);
+            });
+        }
+    }
+
+    refreshUnreadReviewMarkers();
 }
 
 document.addEventListener("click", (e) => {
@@ -2221,14 +2298,14 @@ document.getElementById('loginSubmit').onclick=()=>{
   const loginBox=document.getElementById('loginBox'); 
   const loginMsg=document.getElementById('loginMsg');
   if(pass===ADMIN_PASSWORD){ 
-    isAdmin=true; loginBox.style.display='none'; 
+    isAdmin=true; refreshUnreadReviewMarkers(); loginBox.style.display='none'; 
     document.getElementById('adminBtn').textContent="🚪"; 
     enableAdminFunctions(); refreshAdminClicks(); 
     document.getElementById('coordSearch').style.display='flex'; 
   } else { 
     loginMsg.style.color='red'; 
     loginMsg.innerText="❌ Ви не адмін"; 
-    setTimeout(()=>{ loginMsg.innerText=""; loginBox.style.display='none'; isAdmin=false; refreshAdminClicks(); },3000); 
+    setTimeout(()=>{ loginMsg.innerText=""; loginBox.style.display='none'; isAdmin=false;refreshUnreadReviewMarkers();  refreshAdminClicks(); },3000); 
   }
 };
 
@@ -2321,14 +2398,56 @@ let currentReviewId = null;
 // Тут потрібно визначити користувача. Наприклад, просто по імені з input:
 let currentUserId = null; // Можна замінити на авторизацію
 
-// Відкриття вікна відгуків
-function openReviewsWindow(markerId, title) {
-  currentReviewId = markerId;
-  document.getElementById('reviewsTitle').innerText = `Відгуки — ${title}`;
-  reviewsBox.style.display = 'flex';
-  loadReviews(markerId);
+
+
+function markReviewsAsRead(markerId) {
+
+    if (!isAdmin) return Promise.resolve();
+
+    const ref = db.ref(`markers/${markerId}/reviews`);
+
+    return ref.once("value").then(snapshot => {
+
+        const updates = {};
+
+        snapshot.forEach(child => {
+            const review = child.val();
+
+            if (review.adminRead !== true) {
+                updates[child.key + "/adminRead"] = true;
+            }
+        });
+
+        if (Object.keys(updates).length > 0) {
+            return ref.update(updates);
+        }
+
+    });
 }
 
+
+// Відкриття вікна відгуків
+function openReviewsWindow(markerId, title) {
+
+    currentReviewId = markerId;
+
+    document.getElementById('reviewsTitle').innerText =
+        `Відгуки — ${title}`;
+
+    reviewsBox.style.display = 'flex';
+
+    // Адмін переглянув відгуки — червона мітка зникне
+    if (isAdmin) {
+        markReviewsAsRead(markerId);
+    }
+
+    loadReviews(markerId);
+}
+
+
+
+let activeReviewsRef = null;
+let activeReviewsListener = null;
 // Завантаження відгуків з Firebase
 function loadReviews(markerId) {
   const ref = db.ref(`markers/${markerId}/reviews`);
@@ -2402,6 +2521,27 @@ console.log("isAdmin =", isAdmin);
   });
 }
 
+
+// Відкриття вікна відгуків
+function openReviewsWindow(markerId, title) {
+
+    currentReviewId = markerId;
+
+    document.getElementById('reviewsTitle').innerText =
+        `Відгуки — ${title}`;
+
+    reviewsBox.style.display = 'flex';
+
+    // Завантажуємо відгуки
+    loadReviews(markerId);
+
+    // Адміністратор переглянув відгуки
+    if (isAdmin) {
+        markReviewsAsRead(markerId);
+    }
+} 
+
+
 // Редагування відгуку
 function editReview(markerId, reviewId, div, oldText) {
   const span = div.querySelector('.review-text');
@@ -2436,7 +2576,13 @@ addReviewBtn.onclick = () => {
   }
 
   const date = new Date().toLocaleString('uk-UA');
-  const reviewData = { author, authorId: currentUserId, text, date };
+  const reviewData = {
+    author,
+    authorId: currentUserId,
+    text,
+    date,
+    adminRead: false
+};
 
   if (file) {
     const reader = new FileReader();
