@@ -2715,7 +2715,7 @@ function renderAdminPresence(data) {
     const count = document.getElementById('onlineUsersCount');
 
     const now = Date.now();
-    const recentLimit = 30 * 60 * 1000;
+    const recentLimit = 24 * 60 * 60 * 1000;
 
     const entries = Object.entries(data)
         .map(([id, value]) => {
@@ -2754,7 +2754,7 @@ function renderAdminPresence(data) {
                 '<div class="online-empty">' +
                 (isOnline
                     ? 'Зараз немає користувачів онлайн'
-                    : 'За останні 30 хвилин активності не було') +
+                    : 'За останні 24 години активності не було') +
                 '</div>';
             return;
         }
